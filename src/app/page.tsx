@@ -105,6 +105,21 @@ export default function Home() {
             </li>
           ))}
         </ul>
+
+        {/* Status — mały żywy akcent pod nawigacją */}
+        <p className="mt-6 flex items-center gap-2 font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#5C5C5C] uppercase">
+          <span className="relative flex h-2 w-2">
+            <span
+              aria-hidden="true"
+              className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E5484D] opacity-60"
+            />
+            <span
+              aria-hidden="true"
+              className="relative inline-flex h-2 w-2 rounded-full bg-[#E5484D]"
+            />
+          </span>
+          Dostępny do nowych projektów
+        </p>
       </main>
 
       {/* Sekcja projektów — karty jak na antonandirene.com, szerzej niż kolumna 600px */}
