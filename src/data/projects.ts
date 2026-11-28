@@ -9,6 +9,7 @@ export type Project = {
   role: string;
   stack: string[];
   summary: string;
+  image?: string; // TODO: ścieżka do zrzutu ekranu projektu (karta na stronie głównej), np. "/projects/projekt-01.png"
   problem: string;
   decision: string;
   result: string;

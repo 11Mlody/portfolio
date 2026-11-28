@@ -1,66 +1,35 @@
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 
-function Meta({ project }: { project: Project }) {
-  return (
-    <p className="font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#5C5C5C] uppercase">
-      {project.role} · {project.year} · {project.stack.join(" · ")}
-    </p>
-  );
-}
-
-export function FeaturedProject({ project }: { project: Project }) {
-  return (
-    <Link href={`/work/${project.slug}`} className="group block">
-      <div className="mb-2 flex items-baseline gap-3">
-        <span className="font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#E5484D] uppercase">
-          {project.number}
-        </span>
-        <h3 className="text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.1] font-light text-[#1B1B1B] group-hover:text-[#E5484D]">
-          {project.title}
-        </h3>
-      </div>
-      <p className="mb-2 text-[16px] leading-[1.5] font-light text-[#1B1B1B]">
-        {project.summary}
-      </p>
-      <Meta project={project} />
-      <div className="mt-4 aspect-video w-full border border-[#E6E6E6] bg-[#F7F7F7] flex items-center justify-center">
-        <span className="font-mono text-[12px] font-medium tracking-[0.06em] text-[#6B6B6B] uppercase">
-          Podgląd {project.number} — 16:9
-        </span>
-      </div>
-      <p className="mt-3 font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#5C5C5C] uppercase group-hover:text-[#E5484D]">
-        Zobacz projekt ↗
-      </p>
-    </Link>
-  );
-}
-
-export function ProjectRow({ project }: { project: Project }) {
+// Karta projektu wzorowana na antonandirene.com (ProjectItemBig):
+// obraz 784x460 (proporcja 1.704) z zaokrągleniem 8px,
+// pod spodem wyśrodkowany tytuł 56px/400 i opis 18px, kolor #1D1D1E.
+export function ProjectCard({ project }: { project: Project }) {
   return (
     <li>
-      <Link
-        href={`/work/${project.slug}`}
-        className="group flex items-center gap-2 py-1"
-      >
-        <span className="w-6 shrink-0 font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#5C5C5C] uppercase group-hover:text-[#E5484D]">
-          {project.number}
-        </span>
-        <span className="font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#1B1B1B] uppercase group-hover:text-[#E5484D]">
+      <Link href={`/work/${project.slug}`} className="group block">
+        <div className="aspect-[784/460] w-full overflow-hidden rounded-[8px] border border-[#E6E6E6] bg-[#F7F7F7]">
+          {project.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={project.image}
+              alt={project.title}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center">
+              <span className="font-mono text-[12px] font-medium tracking-[0.06em] text-[#6B6B6B] uppercase">
+                Podgląd {project.number} — TODO: zrzut ekranu projektu
+              </span>
+            </div>
+          )}
+        </div>
+        <h3 className="mt-[29px] text-center text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.05] font-normal text-[#1D1D1E] group-hover:text-[#E5484D]">
           {project.title}
-        </span>
-        <span className="hidden min-w-0 flex-1 truncate text-[14px] font-light text-[#5C5C5C] sm:inline">
+        </h3>
+        <p className="mt-[14px] text-center text-[18px] leading-[1.6] font-normal text-[#1D1D1E]">
           {project.summary}
-        </span>
-        <span className="ml-auto hidden shrink-0 font-mono text-[12px] leading-[1.5] tracking-[0.06em] text-[#6B6B6B] uppercase md:inline">
-          {project.year}
-        </span>
-        <span
-          aria-hidden="true"
-          className="shrink-0 text-[#5C5C5C] group-hover:text-[#E5484D]"
-        >
-          ↗
-        </span>
+        </p>
       </Link>
     </li>
   );

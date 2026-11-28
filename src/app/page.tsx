@@ -10,10 +10,7 @@ const NAV_LINKS = [
 ];
 
 import { projects } from "@/data/projects";
-import { FeaturedProject, ProjectRow } from "@/components/projects";
-
-const featured = projects.find((p) => p.featured) ?? projects[0];
-const rest = projects.filter((p) => p.slug !== featured.slug);
+import { ProjectCard } from "@/components/projects";
 
 export default function Home() {
   const [progress, setProgress] = useState(0);
@@ -93,33 +90,34 @@ export default function Home() {
             </li>
           ))}
         </ul>
-
-        <section id="projekty" className="mt-6">
-          <h2 className="mb-1.5 font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#5C5C5C] uppercase">
-            Projekty
-          </h2>
-          <div className="mb-6 border-b border-[#E6E6E6] pb-6">
-            <FeaturedProject project={featured} />
-          </div>
-          <ul>
-            {rest.map((p) => (
-              <ProjectRow key={p.slug} project={p} />
-            ))}
-          </ul>
-        </section>
-
-        <footer className="mt-8 mb-8">
-          <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] leading-[1.5] font-normal tracking-[0.06em] text-[#6B6B6B] uppercase">
-            <li>© 2026 Mateusz Podkościelny</li>
-            <li aria-hidden="true">·</li>
-            <li>Rev 0.1.0</li>
-            <li aria-hidden="true">·</li>
-            <li>
-              Viewport {viewport.w}×{viewport.h}
-            </li>
-          </ul>
-        </footer>
       </main>
+
+      {/* Sekcja projektów — karty jak na antonandirene.com, szerzej niż kolumna 600px */}
+      <section
+        id="projekty"
+        className="mx-auto mt-16 w-full max-w-[872px] px-6 md:mt-24 md:px-11"
+      >
+        <h2 className="mb-8 font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#5C5C5C] uppercase">
+          Projekty
+        </h2>
+        <ul className="space-y-16 md:space-y-[120px]">
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </ul>
+      </section>
+
+      <footer className="mx-auto mt-16 mb-8 w-full max-w-[600px] px-6 md:px-0">
+        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] leading-[1.5] font-normal tracking-[0.06em] text-[#6B6B6B] uppercase">
+          <li>© 2026 Mateusz Podkościelny</li>
+          <li aria-hidden="true">·</li>
+          <li>Rev 0.1.0</li>
+          <li aria-hidden="true">·</li>
+          <li>
+            Viewport {viewport.w}×{viewport.h}
+          </li>
+        </ul>
+      </footer>
     </>
   );
 }
