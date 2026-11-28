@@ -15,6 +15,7 @@ import { ProjectCard } from "@/components/projects";
 export default function Home() {
   const [progress, setProgress] = useState(0);
   const [viewport, setViewport] = useState({ w: 0, h: 0 });
+  const [clock, setClock] = useState("");
 
   useEffect(() => {
     const update = () => {
@@ -30,6 +31,20 @@ export default function Home() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
+  }, []);
+
+  // Zegar na żywo (Europe/Warsaw) — mały żywy detal w stopce
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("pl-PL", {
+      timeZone: "Europe/Warsaw",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+    const tick = () => setClock(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
   }, []);
 
   return (
@@ -116,6 +131,8 @@ export default function Home() {
           <li>
             Viewport {viewport.w}×{viewport.h}
           </li>
+          <li aria-hidden="true">·</li>
+          <li>Warszawa {clock}</li>
         </ul>
       </footer>
     </>
