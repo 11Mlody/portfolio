@@ -17,7 +17,7 @@ export default function SmoothScroll() {
       document.documentElement.scrollHeight - window.innerHeight;
 
     const step = () => {
-      current += (target - current) * 0.1;
+      current += (target - current) * 0.075;
       if (Math.abs(target - current) < 0.5) {
         current = target;
         window.scrollTo(0, current);
