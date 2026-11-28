@@ -108,10 +108,8 @@ export default function Home() {
       </section>
 
       <footer className="mx-auto mt-16 mb-8 w-full max-w-[600px] px-6 md:px-0">
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] leading-[1.5] font-normal tracking-[0.06em] text-[#6B6B6B] uppercase">
+        <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[10px] leading-[1.5] font-normal tracking-[0.06em] text-[#6B6B6B] uppercase">
           <li>© 2026 Mateusz Podkościelny</li>
-          <li aria-hidden="true">·</li>
-          <li>Rev 0.1.0</li>
           <li aria-hidden="true">·</li>
           <li>
             Viewport {viewport.w}×{viewport.h}
