@@ -131,4 +131,8 @@
   html {
     @apply font-sans;
   }
+  ::selection {
+    background: #e5484d;
+    color: #ffffff;
+  }
 }
