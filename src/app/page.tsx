@@ -9,29 +9,11 @@ const NAV_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com" },
 ];
 
-const PROJECTS = [
-  { title: "Projekt 01", href: "#" },
-  { title: "Projekt 02", href: "#" },
-  { title: "Projekt 03", href: "#" },
-  { title: "Projekt 04", href: "#" },
-  { title: "Projekt 05", href: "#" },
-];
+import { projects } from "@/data/projects";
+import { FeaturedProject, ProjectRow } from "@/components/projects";
 
-function ProjectIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0 text-[#5C5C5C] group-hover:text-[#E5484D]"
-    >
-      <rect x="1.5" y="1.5" width="13" height="13" rx="2" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M5 8h6M8 5v6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  );
-}
+const featured = projects.find((p) => p.featured) ?? projects[0];
+const rest = projects.filter((p) => p.slug !== featured.slug);
 
 export default function Home() {
   const [progress, setProgress] = useState(0);
@@ -112,30 +94,17 @@ export default function Home() {
           ))}
         </ul>
 
-        <section className="mt-6">
+        <section id="projekty" className="mt-6">
           <h2 className="mb-1.5 font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#5C5C5C] uppercase">
-            Ostatnie
+            Projekty
           </h2>
+          <div className="mb-6 border-b border-[#E6E6E6] pb-6">
+            <FeaturedProject project={featured} />
+          </div>
           <ul>
-            {PROJECTS.map((item) => (
-              <li key={item.title}>
-                <a
-                  href={item.href}
-                  className="group flex items-center gap-2 py-1 font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#1B1B1B] uppercase hover:text-[#E5484D]"
-                >
-                  <ProjectIcon />
-                  {item.title}
-                </a>
-              </li>
+            {rest.map((p) => (
+              <ProjectRow key={p.slug} project={p} />
             ))}
-            <li>
-              <a
-                href="#"
-                className="group flex items-center gap-2 py-1 pl-6 font-mono text-[12px] leading-[1.5] font-medium tracking-[0.06em] text-[#5C5C5C] uppercase hover:text-[#E5484D]"
-              >
-                View all <span aria-hidden="true">↗</span>
-              </a>
-            </li>
           </ul>
         </section>
 
