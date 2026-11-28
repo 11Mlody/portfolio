@@ -8,7 +8,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <li>
       <Link href={`/work/${project.slug}`} className="group block">
-        <div className="aspect-[784/460] w-full overflow-hidden rounded-[8px] border border-[#E6E6E6] bg-[#F7F7F7]">
+        <div className="aspect-[784/460] w-full overflow-hidden rounded-[8px] bg-[#F7F7F7]">
           {project.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -24,7 +24,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </div>
           )}
         </div>
-        <h3 className="mt-[29px] text-center text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.05] font-normal text-[#1D1D1E] group-hover:text-[#E5484D]">
+        <h3 className="mt-[29px] text-center text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.05] font-normal text-[#1D1D1E]">
           {project.title}
         </h3>
         <p className="mt-[14px] text-center text-[18px] leading-[1.6] font-normal text-[#1D1D1E]">
